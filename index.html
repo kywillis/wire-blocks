@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Block Wire — Builder Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top-bar">
+        <h1 class="logo">Block Wire</h1>
+        <p class="tagline">
+          Drag blocks onto the grid — they snap and never overlap. Drag a placed block off the board to
+          trash it.
+        </p>
+      </header>
+
+      <main class="layout">
+        <aside class="palette" aria-label="Block types">
+          <h2 class="panel-title">Blocks</h2>
+          <ul class="palette-list" id="palette-list"></ul>
+        </aside>
+
+        <section class="play-area" aria-label="Build grid">
+          <div class="board-frame">
+            <div class="grid-wrap">
+              <div class="grid" id="grid" role="application" aria-label="9 by 9 build grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="trash-panel" aria-label="Trash — blocks are removed by dragging them off the grid">
+          <h2 class="panel-title">Trash</h2>
+          <div class="trash-mascot" aria-hidden="true">
+            <svg
+              class="trash-svg"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 64 72"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M12 20h40v42H12V20z"
+                fill="rgba(100, 120, 140, 0.35)"
+                stroke="currentColor"
+              />
+              <path d="M22 20V14a6 6 0 0 1 6-6h8a6 6 0 0 1 6 6v6" />
+              <path d="M8 20h48" />
+              <path d="M24 32v18M32 32v18M40 32v18" />
+            </svg>
+          </div>
+          <p class="trash-hint">You don’t have to aim here — just pull any block off the grid and it’s gone.</p>
+        </aside>
+      </main>
+    </div>
+
+    <div class="drag-layer" id="drag-layer" aria-hidden="true"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
